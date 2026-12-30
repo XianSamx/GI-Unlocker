@@ -9,33 +9,33 @@ call "%VS_ENV%" >nul
 if errorlevel 1 exit /b 1
 cd /d "%~dp0"
 if not exist build mkdir build
-if not exist build\UnlockerIsland.dll (
-    echo build\UnlockerIsland.dll not found, building DLL first...
+if not exist build\GI-Unlocker.dll (
+    echo build\GI-Unlocker.dll not found, building DLL first...
     call "%~dp0build.bat"
     if errorlevel 1 exit /b 1
 )
 call "%~dp0build_winui.bat"
 if errorlevel 1 exit /b 1
-del /q build\UnlockerIslandInjector.exe.manifest 2>nul
+del /q build\GI-Unlocker.exe.manifest 2>nul
 
 rem ===========================================================================
 rem Lite single-file exe:
-rem   embeds UnlockerIsland.dll (ID 100) and
+rem   embeds GI-Unlocker.dll (ID 100) and
 rem   Microsoft.WindowsAppRuntime.Bootstrap.dll (ID 101, loaded via delay-load).
 rem   Requires Windows App Runtime 1.8 x64 + VC++ x64 runtime to be installed.
 rem ===========================================================================
-rc /nologo /i build /fo build\Injector.res src\Injector.rc
+rc /nologo /i build /i src\WinUI /fo build\Injector.res src\Injector.rc
 if errorlevel 1 exit /b 1
 cl /nologo /std:c++20 /EHsc /MT /O2 /W3 /utf-8 /DUNICODE /D_UNICODE /D_CRT_SECURE_NO_WARNINGS ^
-   /Fe:build\UnlockerIslandInjector.exe /Fo:build\ ^
+   /Fe:build\GI-Unlocker.exe /Fo:build\ ^
    src\Injector.cpp build\Injector.res build\WinUI\SettingsWindow.obj build\WinUI\Settings.res ^
    build\WinUI\Microsoft.WindowsAppRuntime.Bootstrap.lib delayimp.lib windowsapp.lib ole32.lib ^
-   /link /SUBSYSTEM:WINDOWS /OUT:build\UnlockerIslandInjector.exe ^
+   /link /SUBSYSTEM:WINDOWS /OUT:build\GI-Unlocker.exe ^
    /DELAYLOAD:Microsoft.WindowsAppRuntime.Bootstrap.dll ^
    /MANIFEST:EMBED /MANIFESTINPUT:src\WinUI\app.manifest /MANIFESTUAC:"level='requireAdministrator' uiAccess='false'" ^
    user32.lib gdi32.lib psapi.lib comctl32.lib comdlg32.lib advapi32.lib
 if errorlevel 1 exit /b 1
-echo Build succeeded: build\UnlockerIslandInjector.exe (lite, single exe)
+echo Build succeeded: build\GI-Unlocker.exe (lite, single exe)
 
 rem ===========================================================================
 rem Full single-file exe:
@@ -45,18 +45,18 @@ rem   launch when the Windows App Runtime is missing.
 rem ===========================================================================
 if not exist runtime\vc_redist.x64.exe goto no_runtime
 if not exist runtime\WindowsAppRuntimeInstall-x64.exe goto no_runtime
-rc /nologo /i build /i runtime /fo build\InjectorFull.res src\InjectorFull.rc
+rc /nologo /i build /i runtime /i src\WinUI /fo build\InjectorFull.res src\InjectorFull.rc
 if errorlevel 1 exit /b 1
 cl /nologo /std:c++20 /EHsc /MT /O2 /W3 /utf-8 /DUNICODE /D_UNICODE /DINJECTOR_WITH_RUNTIME /D_CRT_SECURE_NO_WARNINGS ^
-   /Fe:build\UnlockerIslandInjector-Full.exe /Fo:build\ ^
+   /Fe:build\GI-Unlocker-WithRuntime.exe /Fo:build\ ^
    src\Injector.cpp build\InjectorFull.res build\WinUI\SettingsWindow.obj build\WinUI\Settings.res ^
    build\WinUI\Microsoft.WindowsAppRuntime.Bootstrap.lib delayimp.lib windowsapp.lib ole32.lib ^
-   /link /SUBSYSTEM:WINDOWS /OUT:build\UnlockerIslandInjector-Full.exe ^
+   /link /SUBSYSTEM:WINDOWS /OUT:build\GI-Unlocker-WithRuntime.exe ^
    /DELAYLOAD:Microsoft.WindowsAppRuntime.Bootstrap.dll ^
    /MANIFEST:EMBED /MANIFESTINPUT:src\WinUI\app.manifest /MANIFESTUAC:"level='requireAdministrator' uiAccess='false'" ^
    user32.lib gdi32.lib psapi.lib comctl32.lib comdlg32.lib advapi32.lib
 if errorlevel 1 exit /b 1
-echo Build succeeded: build\UnlockerIslandInjector-Full.exe (full, single exe)
+echo Build succeeded: build\GI-Unlocker-WithRuntime.exe (full, single exe)
 goto done
 
 :no_runtime

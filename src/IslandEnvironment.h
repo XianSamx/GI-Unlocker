@@ -1,4 +1,4 @@
-// Shared-memory contract between host and UnlockerIsland (DLL).
+// Shared-memory contract between host and GI-Unlocker (DLL).
 #pragma once
 #include <cstdint>
 #include <cstddef>

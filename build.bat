@@ -10,8 +10,8 @@ if errorlevel 1 exit /b 1
 cd /d "%~dp0"
 if not exist build mkdir build
 cl /nologo /std:c++20 /EHsc /LD /O2 /W3 /D_CRT_SECURE_NO_WARNINGS ^
-   /Fe:build\UnlockerIsland.dll /Fo:build\ ^
+   /Fe:build\GI-Unlocker.dll /Fo:build\ ^
    src\Main.cpp src\Resolver.cpp src\HookLib.cpp src\CoreHooks.cpp src\Features.cpp ^
-   /link /DLL /OUT:build\UnlockerIsland.dll user32.lib psapi.lib
+   /link /DLL /OUT:build\GI-Unlocker.dll user32.lib psapi.lib
 if errorlevel 1 exit /b 1
-echo Build succeeded: build\UnlockerIsland.dll
+echo Build succeeded: build\GI-Unlocker.dll

@@ -1,4 +1,4 @@
-// Standalone injector for UnlockerIsland.dll.
+// Standalone injector for GI-Unlocker.dll.
 // Responsibilities:
 //   1. Require administrator privileges (UAC manifest + runtime check).
 //   2. Ask for the game executable path on first run and remember it.
@@ -6,11 +6,11 @@
 //      ("4F3E8543-40F7-4808-82DC-21E48A6037A7", IslandEnvironment layout)
 //      and write all feature options into it.
 //   4. Launch YuanShen.exe / GenshinImpact.exe when not running, then inject
-//      UnlockerIsland.dll (LoadLibraryW via CreateRemoteThread) and keep the
-//      shared memory alive while the UI is open. UnlockerIsland.dll is embedded
+//      GI-Unlocker.dll (LoadLibraryW via CreateRemoteThread) and keep the
+//      shared memory alive while the UI is open. GI-Unlocker.dll is embedded
 //      into this exe as an RCDATA resource (IDR_UNLOCKER_DLL); if no external
-//      UnlockerIsland.dll is found beside the exe, the embedded copy is
-//      extracted to %TEMP%\UnlockerIslandInjector\ for injection.
+//      GI-Unlocker.dll is found beside the exe, the embedded copy is
+//      extracted to %TEMP%\GI-Unlocker\ for injection.
 //   5. Allow live option changes and clean unloading (FreeLibrary remotely).
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -100,12 +100,12 @@ std::wstring Win32ErrorText(DWORD error)
 
 void ShowError(HWND owner, const std::wstring& text)
 {
-    MessageBoxW(owner, text.c_str(), L"UnlockerIsland 注入器", MB_OK | MB_ICONERROR);
+    MessageBoxW(owner, text.c_str(), L"GI-Unlocker 注入器", MB_OK | MB_ICONERROR);
 }
 
 void ShowInfo(HWND owner, const std::wstring& text)
 {
-    MessageBoxW(owner, text.c_str(), L"UnlockerIsland 注入器", MB_OK | MB_ICONINFORMATION);
+    MessageBoxW(owner, text.c_str(), L"GI-Unlocker 注入器", MB_OK | MB_ICONINFORMATION);
 }
 
 std::wstring GetModuleDirectory()
@@ -125,11 +125,11 @@ std::wstring DirectoryPart(const std::wstring& path); // defined below
 
 // ---------------------------------------------------------------------------
 // Embedded resources (RCDATA) and single-file runtime helpers
-//   ID 100: UnlockerIsland.dll                     (both builds, src/Injector.rc)
+//   ID 100: GI-Unlocker.dll                     (both builds, src/Injector.rc)
 //   ID 101: Microsoft.WindowsAppRuntime.Bootstrap.dll (both builds)
 //   ID 102: vc_redist.x64.exe                      (full build only)
 //   ID 103: WindowsAppRuntimeInstall-x64.exe       (full build only)
-// Everything embedded is extracted to %TEMP%\UnlockerIslandInjector\ on demand.
+// Everything embedded is extracted to %TEMP%\GI-Unlocker\ on demand.
 // ---------------------------------------------------------------------------
 const void* LoadEmbeddedResource(int resourceId, DWORD& sizeOut)
 {
@@ -150,7 +150,7 @@ std::wstring GetTempWorkDirectory()
     wchar_t tempPath[MAX_PATH] = {};
     DWORD tempLength = GetTempPathW(MAX_PATH, tempPath);
     std::wstring dir = (tempLength > 0 && tempLength < MAX_PATH)
-        ? std::wstring(tempPath) + L"UnlockerIslandInjector"
+        ? std::wstring(tempPath) + L"GI-Unlocker"
         : GetModuleDirectory();
     if (!dir.empty() && dir.back() != L'\\' && dir.back() != L'/')
         dir += L'\\';
@@ -174,7 +174,7 @@ bool WriteResourceToFile(int resourceId, const std::wstring& path)
     return ok && written == size;
 }
 
-// Extracts an embedded RCDATA resource to %TEMP%\UnlockerIslandInjector\<fileName>
+// Extracts an embedded RCDATA resource to %TEMP%\GI-Unlocker\<fileName>
 // (stable name first; unique name if the stable file is still locked by a
 // running process, e.g. a loaded DLL or a previous app instance).
 std::wstring ExtractEmbeddedResource(int resourceId, const wchar_t* fileName, std::wstring& error)
@@ -204,7 +204,7 @@ std::wstring ExtractEmbeddedResource(int resourceId, const wchar_t* fileName, st
 
 bool ExtractEmbeddedDll(std::wstring& outPath, std::wstring& error)
 {
-    outPath = ExtractEmbeddedResource(IDR_UNLOCKER_DLL, L"UnlockerIsland.dll", error);
+    outPath = ExtractEmbeddedResource(IDR_UNLOCKER_DLL, L"GI-Unlocker.dll", error);
     return !outPath.empty();
 }
 
@@ -330,7 +330,7 @@ bool EnsureWindowsAppRuntime(std::wstring& error)
         L"  - Microsoft Visual C++ 2015–2022 x64 运行库\n"
         L"  - Windows App Runtime 1.8 x64\n\n"
         L"将自动静默安装，可能需要 1–3 分钟，请稍候。",
-        L"UnlockerIsland 注入器 — 安装运行库", MB_OK | MB_ICONINFORMATION);
+        L"GI-Unlocker 注入器 — 安装运行库", MB_OK | MB_ICONINFORMATION);
 
     if (!IsVCRuntimeInstalled())
     {
@@ -363,13 +363,13 @@ bool EnsureWindowsAppRuntime(std::wstring& error)
 }
 #endif // INJECTOR_WITH_RUNTIME
 
-// Resolves the DLL to inject: external UnlockerIsland.dll (beside exe / cwd /
+// Resolves the DLL to inject: external GI-Unlocker.dll (beside exe / cwd /
 // parent directory) takes priority; otherwise the copy embedded in this exe is
 // extracted to disk. Returns an empty string and sets error on failure.
 std::wstring ResolveDllForInjection(std::wstring& error)
 {
     std::wstring dir = GetModuleDirectory();
-    std::wstring besideExe = dir + L"UnlockerIsland.dll";
+    std::wstring besideExe = dir + L"GI-Unlocker.dll";
     if (GetFileAttributesW(besideExe.c_str()) != INVALID_FILE_ATTRIBUTES)
         return besideExe;
 
@@ -377,7 +377,7 @@ std::wstring ResolveDllForInjection(std::wstring& error)
     DWORD length = GetCurrentDirectoryW(MAX_PATH, current);
     if (length != 0 && length < MAX_PATH)
     {
-        std::wstring inCwd = std::wstring(current) + L"\\UnlockerIsland.dll";
+        std::wstring inCwd = std::wstring(current) + L"\\GI-Unlocker.dll";
         if (GetFileAttributesW(inCwd.c_str()) != INVALID_FILE_ATTRIBUTES)
             return inCwd;
     }
@@ -389,7 +389,7 @@ std::wstring ResolveDllForInjection(std::wstring& error)
         size_t slash = parent.find_last_of(L"\\/");
         if (slash != std::wstring::npos)
         {
-            std::wstring candidate = parent.substr(0, slash + 1) + L"UnlockerIsland.dll";
+            std::wstring candidate = parent.substr(0, slash + 1) + L"GI-Unlocker.dll";
             if (GetFileAttributesW(candidate.c_str()) != INVALID_FILE_ATTRIBUTES)
                 return candidate;
         }
@@ -398,7 +398,7 @@ std::wstring ResolveDllForInjection(std::wstring& error)
     std::wstring extracted;
     if (ExtractEmbeddedDll(extracted, error))
         return extracted;
-    error += L"\n\n也可以把 UnlockerIsland.dll 放到本程序同一目录后再注入。";
+    error += L"\n\n也可以把 GI-Unlocker.dll 放到本程序同一目录后再注入。";
     return L"";
 }
 
@@ -437,7 +437,7 @@ std::wstring GetConfigFilePath()
     DWORD length = GetEnvironmentVariableW(L"APPDATA", appdata, MAX_PATH);
     if (length > 0 && length < MAX_PATH)
     {
-        std::wstring dir = std::wstring(appdata) + L"\\UnlockerIslandInjector";
+        std::wstring dir = std::wstring(appdata) + L"\\GI-Unlocker";
         CreateDirectoryW(dir.c_str(), nullptr);
         return dir + L"\\config.ini";
     }
@@ -677,10 +677,10 @@ bool IsUnlockerModuleName(const wchar_t* name)
     std::wstring lower(name);
     for (wchar_t& ch : lower)
         ch = static_cast<wchar_t>(towlower(ch));
-    return lower.find(L"unlockerisland") != std::wstring::npos;
+    return lower.find(L"gi-unlocker") != std::wstring::npos;
 }
 
-// Finds any already-loaded UnlockerIsland module.
+// Finds any already-loaded GI-Unlocker module.
 uintptr_t FindRemoteUnlockerModule(HANDLE process)
 {
     DWORD needed = 0;
@@ -741,7 +741,7 @@ bool InjectDll(HANDLE process, const std::wstring& dllPath, std::wstring& error)
 {
     if (GetFileAttributesW(dllPath.c_str()) == INVALID_FILE_ATTRIBUTES)
     {
-        error = L"找不到 DLL 文件：\n" + dllPath + L"\n请确认 UnlockerIsland.dll 与注入器 exe 位于同一目录（或位于 build 目录）。";
+        error = L"找不到 DLL 文件：\n" + dllPath + L"\n请确认 GI-Unlocker.dll 与注入器 exe 位于同一目录（或位于 build 目录）。";
         return false;
     }
 
@@ -1283,7 +1283,7 @@ void OnLaunchAndInject(HWND hwnd)
         g_ui.injected = true;
         UpdateControlStates();
         UpdateStatus();
-        ShowInfo(hwnd, L"目标进程中已经加载了 UnlockerIsland.dll，已直接应用当前选项。");
+        ShowInfo(hwnd, L"目标进程中已经加载了 GI-Unlocker.dll，已直接应用当前选项。");
         return;
     }
 
@@ -1297,7 +1297,7 @@ void OnLaunchAndInject(HWND hwnd)
     std::wstring dllPath = ResolveDllForInjection(dllError);
     if (dllPath.empty())
     {
-        ShowError(hwnd, L"找不到可注入的 UnlockerIsland.dll：\n" + dllError);
+        ShowError(hwnd, L"找不到可注入的 GI-Unlocker.dll：\n" + dllError);
         CloseProcessHandle();
         UpdateControlStates();
         UpdateStatus();
@@ -1329,7 +1329,7 @@ void OnLaunchAndInject(HWND hwnd)
     if (result == WaitResult::ErrorState)
     {
         ShowError(hwnd,
-            L"UnlockerIsland.dll 已加载，但初始化失败（State = Error）。\n\n"
+            L"GI-Unlocker.dll 已加载，但初始化失败（State = Error）。\n\n"
             L"可能原因：游戏版本不匹配导致签名扫描失败，或游戏尚未完全加载。\n"
             L"可尝试等待游戏进入主界面后点击“卸载模块”再重新注入；也可以重启游戏后重试。");
         return;
@@ -1337,7 +1337,7 @@ void OnLaunchAndInject(HWND hwnd)
     if (result == WaitResult::Timeout)
     {
         ShowInfo(hwnd,
-            L"UnlockerIsland.dll 已加载，但等待初始化状态超时。\n"
+            L"GI-Unlocker.dll 已加载，但等待初始化状态超时。\n"
             L"请查看窗口中的状态信息；若状态为“已启动”，设置通常已经生效。");
         return;
     }
@@ -1373,7 +1373,7 @@ void OnUnload(HWND hwnd)
         return;
 
     int answer = MessageBoxW(hwnd,
-        L"确定从游戏进程卸载 UnlockerIsland.dll 吗？\n卸载后帧率解除、视野解除及附加功能会立即失效。",
+        L"确定从游戏进程卸载 GI-Unlocker.dll 吗？\n卸载后帧率解除、视野解除及附加功能会立即失效。",
         L"卸载模块", MB_YESNO | MB_ICONQUESTION);
     if (answer != IDYES)
         return;
@@ -1381,7 +1381,7 @@ void OnUnload(HWND hwnd)
     uintptr_t moduleBase = FindRemoteUnlockerModule(g_ui.process);
     if (moduleBase == 0)
     {
-        ShowError(hwnd, L"未能在目标进程中找到 UnlockerIsland 模块。");
+        ShowError(hwnd, L"未能在目标进程中找到 GI-Unlocker 模块。");
         return;
     }
 
@@ -1403,7 +1403,7 @@ void OnUnload(HWND hwnd)
         ShowError(hwnd, L"已调用远程 FreeLibrary，但模块仍存在于目标进程中（可能仍被引用）。");
         return;
     }
-    ShowInfo(hwnd, L"UnlockerIsland.dll 已从游戏进程卸载。");
+    ShowInfo(hwnd, L"GI-Unlocker.dll 已从游戏进程卸载。");
 }
 
 // Apply an existing session's values before creating the WinUI controls.
@@ -1504,7 +1504,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     {
         ShowError(nullptr,
             L"本程序需要管理员权限才能运行。\n\n"
-            L"请右键点击 UnlockerIslandInjector.exe，选择“以管理员身份运行”。");
+            L"请右键点击 GI-Unlocker.exe，选择“以管理员身份运行”。");
         return 1;
     }
 

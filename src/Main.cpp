@@ -13,7 +13,7 @@ static void PrintConfigDebug()
 {
     if (g_env == nullptr)
         return;
-    std::cout << "UnlockerIsland loaded in debug mode." << std::endl;
+    std::cout << "GI-Unlocker loaded in debug mode." << std::endl;
     std::cout << "=== HookEnvironment Config ===" << std::endl;
     std::cout << "Uid = " << g_env->View.Uid << std::endl;
     std::cout << "IsOversea = " << g_env->IsOversea << std::endl;

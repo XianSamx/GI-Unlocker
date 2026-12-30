@@ -1,4 +1,4 @@
-// Common declarations for the UnlockerIsland project.
+// Common declarations for the GI-Unlocker project.
 #pragma once
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX

@@ -1,4 +1,4 @@
-# GI-Unlock
+# GI-Unlocker
 
 本项目包含 **Windows x64 桌面应用** 和 **原生 C++ 模块**。桌面应用使用 Windows App SDK 1.8 和 C++/WinRT，提供独立的设置窗口。
 
@@ -13,10 +13,10 @@
 
 | 版本 | 当前大小 | 适用情况 |
 | --- | ---: | --- |
-| [精简版](dist/UnlockerIsland-WinUI3-x64.exe) | 1.05 MiB | 已安装 Windows App Runtime 1.8 x64 和 Visual C++ v14 x64 |
-| [完整版](dist/UnlockerIsland-WinUI3-x64-WithRuntime.exe) | 120.97 MiB | 新电脑、离线环境或不确定是否已安装依赖；首次运行自动安装缺失运行库 |
+| [精简版](dist/GI-Unlocker-x64.exe) | 1.05 MiB | 已安装 Windows App Runtime 1.8 x64 和 Visual C++ v14 x64 |
+| [完整版](dist/GI-Unlocker-x64-WithRuntime.exe) | 120.97 MiB | 新电脑、离线环境或不确定是否已安装依赖；首次运行自动安装缺失运行库 |
 
-两个 EXE 都内嵌了桌面应用本体、WinUI 界面资源、`Microsoft.WindowsAppRuntime.Bootstrap.dll`（启动时释放到 `%TEMP%\UnlockerIslandInjector\` 并动态加载）和原生注入模块 `UnlockerIsland.dll`。发布文件不含个人配置、游戏文件、源码或测试程序。
+两个 EXE 都内嵌了桌面应用本体、WinUI 界面资源、`Microsoft.WindowsAppRuntime.Bootstrap.dll`（启动时释放到 `%TEMP%\GI-Unlocker\` 并动态加载）和原生注入模块 `GI-Unlocker.dll`。发布文件不含个人配置、游戏文件、源码或测试程序。
 
 完整版额外内嵌了两个微软签名的运行库安装程序（`vc_redist.x64.exe` 与 `WindowsAppRuntimeInstall-x64.exe`，1.8.12）。启动时先检测 Windows App Runtime 1.8 x64；缺失时会弹出提示并**自动静默安装**（约 1–3 分钟），完成后直接进入主界面，无需手动解压或双击安装程序。
 
@@ -29,8 +29,8 @@
 
 | 文件 | SHA-256 |
 | --- | --- |
-| `UnlockerIsland-WinUI3-x64.exe` | `FE68FA735CF5B7D50897D5180CCD98128418EA2BE3F8EEC25085588BE158B380` |
-| `UnlockerIsland-WinUI3-x64-WithRuntime.exe` | `5966A36A4074EAA44FBF415206848D9E842A572CDAB70233D25FC576B82468A4` |
+| `GI-Unlocker-x64.exe` | `FE68FA735CF5B7D50897D5180CCD98128418EA2BE3F8EEC25085588BE158B380` |
+| `GI-Unlocker-x64-WithRuntime.exe` | `5966A36A4074EAA44FBF415206848D9E842A572CDAB70233D25FC576B82468A4` |
 
 </details>
 
@@ -58,7 +58,7 @@
 
 在 **常规 → 外观 → 应用主题** 选择跟随系统、浅色或深色，即时预览，正常关闭窗口时保存。默认跟随系统。
 
-配置文件为 `%APPDATA%\UnlockerIslandInjector\config.ini`。可在资源管理器地址栏输入 `%APPDATA%\UnlockerIslandInjector` 打开配置目录。
+配置文件为 `%APPDATA%\GI-Unlocker\config.ini`。可在资源管理器地址栏输入 `%APPDATA%\GI-Unlocker` 打开配置目录。
 
 | 配置项 | 默认值与约束 | 保存时机 |
 | --- | --- | --- |
@@ -84,23 +84,23 @@
 | 提示 Windows App Runtime 初始化失败 | 精简版需要系统已安装 Windows App Runtime 1.8 **x64** 与 Visual C++ x64 运行库；未安装时请改用完整版（自动安装）。 |
 | 主题变了，但背景没有透明效果 | 云母材质依赖系统支持。纯色回退不影响深浅色切换。 |
 | 关闭窗口后选项没有恢复默认 | 关闭窗口会保存有效配置，不会自动重置选项或卸载已加载模块。 |
-| 找不到发布 EXE | `dist/` 存放本次发布的两份单文件 EXE。编译脚本生成 `build/UnlockerIslandInjector.exe`（精简版）和 `build/UnlockerIslandInjector-Full.exe`（完整版）。 |
+| 找不到发布 EXE | `dist/` 存放本次发布的两份单文件 EXE。编译脚本生成 `build/GI-Unlocker.exe`（精简版）和 `build/GI-Unlocker-WithRuntime.exe`（完整版）。 |
 
 ## 验证范围
 
-独立界面测试曾连续三次通过，覆盖五个页面、主题切换、开关、快捷键、数值边界、状态显示和关闭回调。两份 EXE 已核对内嵌资源（`UnlockerIsland.dll`、Bootstrap DLL、两份安装程序）哈希与管理员清单，并在空目录下实测单文件启动。未在全新系统上验证运行库自动安装，也未在真实游戏进程中验证业务功能。
+独立界面测试曾连续三次通过，覆盖五个页面、主题切换、开关、快捷键、数值边界、状态显示和关闭回调。两份 EXE 已核对内嵌资源（`GI-Unlocker.dll`、Bootstrap DLL、两份安装程序）哈希与管理员清单，并在空目录下实测单文件启动。未在全新系统上验证运行库自动安装，也未在真实游戏进程中验证业务功能。
 
 <a id="technical"></a>
 ## 技术资料
 
 下文记录原生模块的已知限制。只需要构建桌面界面时，可直接阅读[构建与测试](#build)。
 
-原生模块使用 MSVC 14.52 编译通过，输出为 `build\UnlockerIsland.dll`。
+原生模块使用 MSVC 14.52 编译通过，输出为 `build\GI-Unlocker.dll`。
 
 ## 1. 目录结构
 
 ```
-UnlockerIsland/
+GI-Unlocker/
 ├─ build.bat                 # 调用 vcvars64 + cl /LD 编译
 ├─ build_injector.bat        # 桌面应用构建入口
 ├─ build_winui.bat           # 还原依赖、生成 C++/WinRT 头文件并编译界面
@@ -115,7 +115,7 @@ UnlockerIsland/
    ├─ WinUI/                 # XAML、窗口实现、资源清单与依赖声明
    ├─ Options.h              # 选项模型与默认值
    ├─ Injector.cpp           # 桌面应用入口、配置和业务回调
-   ├─ Injector.rc            # 精简版资源：UnlockerIsland.dll + Bootstrap DLL
+   ├─ Injector.rc            # 精简版资源：GI-Unlocker.dll + Bootstrap DLL
    ├─ InjectorFull.rc        # 完整版资源：另加 vc_redist 与 WindowsAppRuntimeInstall
    ├─ IslandEnvironment.h    # 0x140 字节共享内存协议结构（字段名取自宿主 IslandEnvironment）
    ├─ Patterns.inc           # 51 个字节签名（从原 DLL .rdata 逐字导出，自动生成）
@@ -294,7 +294,7 @@ build.bat
 
 ## 5. 独立注入器 exe（帧率解除 / 视野解除 / 附加功能）
 
-桌面应用 `build\UnlockerIslandInjector.exe` 使用 Windows App SDK 1.8、WinUI 3 和原生 C++/WinRT。
+桌面应用 `build\GI-Unlocker.exe` 使用 Windows App SDK 1.8、WinUI 3 和原生 C++/WinRT。
 `src\Injector.cpp` 保留 C++ 业务处理、配置读写和原有系统文件对话框，界面通过 `src\WinUI\SettingsWindow.h` 交换数据。
 `src\Options.h` 定义共享选项和默认值。主窗口和设置行由 `src\WinUI\SettingsWindow.xaml` 与
 `src\WinUI\SettingRow.xaml` 定义，编译为资源后由 `SettingsWindow.cpp` 在启动时加载。
@@ -331,10 +331,10 @@ build.bat
    - `RedirectCatherine`（+0x84）：凯瑟琳重定向（`CatherineEntry` / `CatherineOpenDialog` / `CatherineDialogCtor` Hook）；
 2. 以管理员权限运行（链接器嵌入了 `requireAdministrator` 清单，启动时系统会弹出 UAC 提权；程序内部也会再次检查令牌）；
    首次启动会弹出文件选择框，要求选择原神游戏路径（`YuanShen.exe` 或 `GenshinImpact.exe`），路径保存在
-   `%APPDATA%\UnlockerIslandInjector\config.ini`，之后可在“常规 → 游戏路径 → 选择路径”重新选择；
+   `%APPDATA%\GI-Unlocker\config.ini`，之后可在“常规 → 游戏路径 → 选择路径”重新选择；
 3. 点击“启动原神并注入”：若未检测到正在运行的游戏进程，用 `CreateProcessW` 以游戏目录为工作目录启动所选 exe，
    等待其初始化后再注入；若游戏已在运行，则直接注入现有进程；
-4. 通过 `VirtualAllocEx + WriteProcessMemory + CreateRemoteThread(LoadLibraryW)` 注入同目录的 `UnlockerIsland.dll`；
+4. 通过 `VirtualAllocEx + WriteProcessMemory + CreateRemoteThread(LoadLibraryW)` 注入同目录的 `GI-Unlocker.dll`；
 5. 提供“解除帧率限制”（默认 240 FPS）、“解除视野限制”（默认 FOV 65）和附加功能选项，支持“应用选项”；
 6. 支持“卸载模块”（远程 `FreeLibrary`，DLL 的 `DllMain(DETACH)` 会恢复 Hook 并将 `View.State` 置为 `Stopped`）。
 
@@ -362,17 +362,17 @@ build_injector.bat
 此版本采用[非打包、依赖框架的部署方式](https://learn.microsoft.com/zh-cn/windows/apps/windows-app-sdk/deploy-unpackaged-apps)。
 精简版运行端需要已安装 [Windows App Runtime 1.8 x64](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/downloads-archive#windows-app-sdk-18) 与 Visual C++ x64 运行库；
 完整版在启动时自动检测并静默安装内嵌的两份运行库安装程序。
-`Microsoft.WindowsAppRuntime.Bootstrap.dll`、界面资源和 `UnlockerIsland.dll` 都已嵌入 EXE：启动时先由 `LoadBootstrapModule` 把（外部优先，否则内嵌的）
-Bootstrap DLL 释放到 `%TEMP%\UnlockerIslandInjector\` 并 `LoadLibraryW`，随后 `MddBootstrapInitialize` 通过 `/DELAYLOAD` 复用已加载模块。
+`Microsoft.WindowsAppRuntime.Bootstrap.dll`、界面资源和 `GI-Unlocker.dll` 都已嵌入 EXE：启动时先由 `LoadBootstrapModule` 把（外部优先，否则内嵌的）
+Bootstrap DLL 释放到 `%TEMP%\GI-Unlocker\` 并 `LoadLibraryW`，随后 `MddBootstrapInitialize` 通过 `/DELAYLOAD` 复用已加载模块。
 `runtime\vc_redist.x64.exe` 和 `runtime\WindowsAppRuntimeInstall-x64.exe`（均为微软签名，即原完整版附带的两份安装程序）只在构建完整版时被 `rc.exe` 嵌入；缺失时脚本会跳过完整版构建。
 
 执行 `test_winui.bat` 可编译并运行独立的非管理员界面测试。它使用模拟数据检查导航、主题、开关、输入校验、按钮和关闭回调，
 不读取或写入用户配置，也不启动游戏。执行 `test_winui.bat --build-only` 只编译测试窗口。
 
-原有的 `build\UnlockerIsland.dll` 仍作为 RCDATA 资源嵌入 EXE（ID 100，`src\Injector.rc`）。现有查找顺序如下。
-1. exe 同目录的 `UnlockerIsland.dll`（便于单独更新 DLL）；
-2. 当前工作目录 / 上一级目录的 `UnlockerIsland.dll`；
-3. 以上都不存在时，从 exe 内嵌资源释放到 `%TEMP%\UnlockerIslandInjector\UnlockerIsland.dll`（若被占用则用带 PID/时间的唯一文件名）并注入该文件。
+原有的 `build\GI-Unlocker.dll` 仍作为 RCDATA 资源嵌入 EXE（ID 100，`src\Injector.rc`）。现有查找顺序如下。
+1. exe 同目录的 `GI-Unlocker.dll`（便于单独更新 DLL）；
+2. 当前工作目录 / 上一级目录的 `GI-Unlocker.dll`；
+3. 以上都不存在时，从 exe 内嵌资源释放到 `%TEMP%\GI-Unlocker\GI-Unlocker.dll`（若被占用则用带 PID/时间的唯一文件名）并注入该文件。
 
 ### 5.3 状态与限制
 
@@ -387,6 +387,6 @@ Bootstrap DLL 释放到 `%TEMP%\UnlockerIslandInjector\` 并 `LoadLibraryW`，�
 
 注意事项：
 
-- 注入器会在目标进程里查找任意名称包含 `UnlockerIsland` 的已加载模块；若发现已加载则不再重复注入，只更新共享内存选项。
+- 注入器会在目标进程里查找任意名称包含 `GI-Unlocker` 的已加载模块；若发现已加载则不再重复注入，只更新共享内存选项。
 - 本注入器使用标准 Win32 远程线程注入，未做任何反作弊规避；在线游戏可能检测/阻止此类注入，请自行评估风险。
 - 重建 DLL 仅在安全替身进程上做过注入/卸载冒烟验证，尚未在真实游戏进程中验证签名解析与 Hook 行为。

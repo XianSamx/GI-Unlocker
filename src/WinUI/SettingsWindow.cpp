@@ -286,8 +286,17 @@ struct App : xaml::ApplicationT<App, markup::IXamlMetadataProvider>
         window = xaml::Window();
         // Load theme resources after launch, when the WinUI type provider is ready.
         Resources().MergedDictionaries().Append(controls::XamlControlsResources{});
-        window.Title(L"UnlockerIsland");
+        window.Title(L"GI-Unlocker");
         winrt::check_hresult(window.as<IWindowNative>()->get_WindowHandle(&owner));
+        if (auto hInst = GetModuleHandleW(nullptr))
+        {
+            if (HICON hBig = static_cast<HICON>(LoadImageW(hInst, MAKEINTRESOURCEW(1), IMAGE_ICON,
+                    GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), LR_DEFAULTCOLOR)))
+                SendMessageW(owner, WM_SETICON, ICON_BIG, reinterpret_cast<LPARAM>(hBig));
+            if (HICON hSmall = static_cast<HICON>(LoadImageW(hInst, MAKEINTRESOURCEW(1), IMAGE_ICON,
+                    GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR)))
+                SendMessageW(owner, WM_SETICON, ICON_SMALL, reinterpret_cast<LPARAM>(hSmall));
+        }
         page = std::make_unique<SettingsPage>(settings);
         auto root = page->Root();
         window.Content(root);

@@ -1,12 +1,14 @@
-// Resource script for the lite UnlockerIslandInjector.exe.
-//   ID 100: UnlockerIsland.dll                        (injected native module)
+// Resource script for the lite GI-Unlocker.exe.
+//   ID 1:   app.ico                                   (application icon)
+//   ID 100: GI-Unlocker.dll                           (injected native module)
 //   ID 101: Microsoft.WindowsAppRuntime.Bootstrap.dll (loaded dynamically at startup)
-// build_injector.bat compiles this with /i build so the file names resolve to
-// build\UnlockerIsland.dll and build\Microsoft.WindowsAppRuntime.Bootstrap.dll.
+// build_injector.bat compiles this with /i build /i src\WinUI.
 #include <winresrc.h>
 
+#define IDI_APP_ICON 1
 #define IDR_UNLOCKER_DLL 100
 #define IDR_BOOTSTRAP_DLL 101
 
-IDR_UNLOCKER_DLL RCDATA "UnlockerIsland.dll"
+IDI_APP_ICON ICON "app.ico"
+IDR_UNLOCKER_DLL RCDATA "GI-Unlocker.dll"
 IDR_BOOTSTRAP_DLL RCDATA "Microsoft.WindowsAppRuntime.Bootstrap.dll"
