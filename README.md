@@ -1,4 +1,4 @@
-# UnlockerIsland 7.3.0 · WinUI 3 桌面版
+# GI-Unlock
 
 本项目包含 **Windows x64 桌面应用** 和 **原生 C++ 模块**。桌面应用使用 Windows App SDK 1.8 和 C++/WinRT，提供独立的设置窗口。
 
