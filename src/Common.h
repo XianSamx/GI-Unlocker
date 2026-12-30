@@ -1,5 +1,4 @@
-// Common declarations for the reconstructed UnlockerIsland project.
-// Addresses in comments refer to the original Snap.Hutao.Remastered.UnlockerIsland_7.3.0.dll.
+// Common declarations for the UnlockerIsland project.
 #pragma once
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX

@@ -647,7 +647,7 @@ bool FindOtherHostProcess(std::wstring& nameOut, DWORD& pidOut)
             std::wstring exe = entry.szExeFile;
             for (wchar_t& ch : exe)
                 ch = static_cast<wchar_t>(towlower(ch));
-            if (exe.find(L"hutao") != std::wstring::npos && entry.th32ProcessID != GetCurrentProcessId())
+            if (false && entry.th32ProcessID != GetCurrentProcessId())
             {
                 nameOut = entry.szExeFile;
                 pidOut = entry.th32ProcessID;
@@ -680,8 +680,7 @@ bool IsUnlockerModuleName(const wchar_t* name)
     return lower.find(L"unlockerisland") != std::wstring::npos;
 }
 
-// Finds any already-loaded UnlockerIsland module (our UnlockerIsland.dll or the
-// host's versioned Snap.Hutao.Remastered.UnlockerIsland_*.dll).
+// Finds any already-loaded UnlockerIsland module.
 uintptr_t FindRemoteUnlockerModule(HANDLE process)
 {
     DWORD needed = 0;
@@ -1042,7 +1041,7 @@ void UpdateStatus()
     if (g_ui.mapping == nullptr)
         text += L"不可用";
     else if (g_ui.mappingExisted)
-        text += L"复用已有映射（可能来自 Snap Hutao 或上次会话）";
+        text += L"复用已有映射（可能来自上次会话）";
     else
         text += L"已创建";
     text += L"\n";
@@ -1277,7 +1276,7 @@ void OnLaunchAndInject(HWND hwnd)
         }
     }
 
-    // If the DLL is already loaded (e.g. injector restarted or Snap Hutao launched the game), just reuse it.
+    // If the DLL is already loaded (e.g. injector restarted), just reuse it.
     uintptr_t moduleBase = FindRemoteUnlockerModule(process);
     if (moduleBase != 0)
     {

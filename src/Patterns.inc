@@ -1,4 +1,4 @@
-// Auto-generated from Snap.Hutao.Remastered.UnlockerIsland_7.3.0.dll .rdata pattern strings
+// Pattern strings for function resolution
 // Each literal corresponds to a std::string global initialized by a .CRT$XCU initializer.
 #pragma once
 

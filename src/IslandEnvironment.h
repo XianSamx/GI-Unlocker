@@ -1,7 +1,4 @@
-// Reconstructed from Snap.Hutao.Remastered.UnlockerIsland_7.3.0.dll
-// Shared-memory contract between Snap Hutao Remastered (host) and UnlockerIsland (DLL).
-// Field names/order follow the host's `IslandEnvironment` struct (Snap.Hutao.Remastered.Service.Game.Island)
-// and the DLL's field offsets verified by disassembly (see README.md).
+// Shared-memory contract between host and UnlockerIsland (DLL).
 #pragma once
 #include <cstdint>
 #include <cstddef>

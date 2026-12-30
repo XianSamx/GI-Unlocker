@@ -1,6 +1,6 @@
 # UnlockerIsland 7.3.0 · WinUI 3 桌面版
 
-本项目包含 **Windows x64 桌面应用** 和 **原生 C++ 模块重建工程**。桌面应用使用 Windows App SDK 1.8 和 C++/WinRT，提供独立的设置窗口，无需另装 Snap Hutao。版本号 7.3.0 对应重建参考的原始模块。
+本项目包含 **Windows x64 桌面应用** 和 **原生 C++ 模块**。桌面应用使用 Windows App SDK 1.8 和 C++/WinRT，提供独立的设置窗口。
 
 > **权限与风险**　正式程序请求管理员权限，会修改游戏进程内存。在线游戏可能阻止这类操作或对账号采取限制。项目仅用于研究与互操作性学习。真实游戏环境下的兼容性尚未验证。只检查界面时可使用普通权限的模拟测试。
 
@@ -93,16 +93,9 @@
 <a id="technical"></a>
 ## 技术资料
 
-下文记录原生模块的重建依据与已知限制。只需要构建桌面界面时，可直接阅读[构建与测试](#build)。
+下文记录原生模块的已知限制。只需要构建桌面界面时，可直接阅读[构建与测试](#build)。
 
-原始参考文件（哈希仅对应原始 DLL，不对应本项目生成的 EXE）：
-
-```text
-Snap.Hutao.Remastered.UnlockerIsland_7.3.0.dll
-SHA-256: 6e8952112b623ba4ba3ec5608828e097dc0526eccea45432c1e2dacc05c058c8
-```
-
-工程依据静态反汇编、RTTI、虚函数表、PE 数据和调试字符串手工重建。原生模块使用 MSVC 14.52 编译通过，输出为 `build\UnlockerIsland.dll`。
+原生模块使用 MSVC 14.52 编译通过，输出为 `build\UnlockerIsland.dll`。
 
 ## 1. 目录结构
 
@@ -298,15 +291,6 @@ build.bat
 
 ---
 
-## 4. 与宿主的配套关系（版本更新提示）
-
-宿主 `Snap.Hutao.Remastered.dll` 的 `GameIslandInterop.BeforeAsync` 按游戏版本拼接 DLL 文件名：
-`Snap.Hutao.Remastered.UnlockerIsland_{InstalledVersion}.dll`（`InstalledVersion` 来自
-`config.ini` 的 `game_version` 与 `Data\Persistent\ScriptVersion`，二者必须一致且可解析）。
-宿主每次 500ms 把共享内存 `ProvideOffsets` 写为 `FALSE`，所以本 DLL 始终走内部签名扫描。
-若只是版本号从 7.3.0 变为 7.4.0 而游戏代码未变：把现成 DLL 复制/重命名为对应版本文件名即可，无需重新编译本工程。
-
----
 
 ## 5. 独立注入器 exe（帧率解除 / 视野解除 / 附加功能）
 
@@ -403,8 +387,6 @@ Bootstrap DLL 释放到 `%TEMP%\UnlockerIslandInjector\` 并 `LoadLibraryW`，�
 
 注意事项：
 
-- 若 `Snap.Hutao` 正在运行，它可能同时托管同一共享内存并每 500ms 覆盖选项，导致两边互相覆盖。
-  注入器会检测并警告，建议先关闭 Snap Hutao（或使用其自带的解锁设置）。
 - 注入器会在目标进程里查找任意名称包含 `UnlockerIsland` 的已加载模块；若发现已加载则不再重复注入，只更新共享内存选项。
 - 本注入器使用标准 Win32 远程线程注入，未做任何反作弊规避；在线游戏可能检测/阻止此类注入，请自行评估风险。
 - 重建 DLL 仅在安全替身进程上做过注入/卸载冒烟验证，尚未在真实游戏进程中验证签名解析与 Hook 行为。
