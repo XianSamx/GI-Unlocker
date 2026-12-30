@@ -1,0 +1,12 @@
+// Resource script for the lite UnlockerIslandInjector.exe.
+//   ID 100: UnlockerIsland.dll                        (injected native module)
+//   ID 101: Microsoft.WindowsAppRuntime.Bootstrap.dll (loaded dynamically at startup)
+// build_injector.bat compiles this with /i build so the file names resolve to
+// build\UnlockerIsland.dll and build\Microsoft.WindowsAppRuntime.Bootstrap.dll.
+#include <winresrc.h>
+
+#define IDR_UNLOCKER_DLL 100
+#define IDR_BOOTSTRAP_DLL 101
+
+IDR_UNLOCKER_DLL RCDATA "UnlockerIsland.dll"
+IDR_BOOTSTRAP_DLL RCDATA "Microsoft.WindowsAppRuntime.Bootstrap.dll"

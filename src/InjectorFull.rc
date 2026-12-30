@@ -1,0 +1,19 @@
+// Resource script for the full ("WithRuntime") UnlockerIslandInjector-Full.exe.
+// It embeds everything the lite exe has plus the two Microsoft-signed runtime
+// installers that are run silently when Windows App Runtime 1.8 is missing:
+//   ID 100: UnlockerIsland.dll
+//   ID 101: Microsoft.WindowsAppRuntime.Bootstrap.dll
+//   ID 102: vc_redist.x64.exe
+//   ID 103: WindowsAppRuntimeInstall-x64.exe
+// build_injector.bat compiles this with /i build /i runtime.
+#include <winresrc.h>
+
+#define IDR_UNLOCKER_DLL 100
+#define IDR_BOOTSTRAP_DLL 101
+#define IDR_VC_REDIST 102
+#define IDR_APPRUNTIME_INSTALLER 103
+
+IDR_UNLOCKER_DLL RCDATA "UnlockerIsland.dll"
+IDR_BOOTSTRAP_DLL RCDATA "Microsoft.WindowsAppRuntime.Bootstrap.dll"
+IDR_VC_REDIST RCDATA "vc_redist.x64.exe"
+IDR_APPRUNTIME_INSTALLER RCDATA "WindowsAppRuntimeInstall-x64.exe"

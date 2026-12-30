@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Restore only. PackageDownload keeps the native build independent of .NET. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="Microsoft.WindowsAppSDK.WinUI" Version="[$(WinUIVersion)]" />
+    <PackageDownload Include="Microsoft.WindowsAppSDK.Foundation" Version="[$(FoundationVersion)]" />
+    <PackageDownload Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="[$(InteractiveVersion)]" />
+    <PackageDownload Include="Microsoft.Web.WebView2" Version="[$(WebViewVersion)]" />
+  </ItemGroup>
+</Project>

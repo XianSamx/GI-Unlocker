@@ -1,0 +1,4 @@
+#include "Resources.h"
+
+IDR_SETTINGS_XAML    RCDATA "SettingsWindow.xaml"
+IDR_SETTING_ROW_XAML RCDATA "SettingRow.xaml"
